@@ -32,11 +32,13 @@ k1.metric(f"Peak Heat Index ({ctx.city_hazard})", f"{ctx.city_hi:.1f} °C",
           help=config.HAZARD_MEANING[ctx.city_hazard])
 k2.metric("Wards at Severe or High risk", f"{n_red + n_orange} / {len(w)}")
 k3.metric("Very-high vulnerability wards", int((w["VULN_CLASS"] == "Very High").sum()))
-k4.metric("Forecast source", "Live" if ctx.forecast["live"] else "Offline",
-          help=ctx.forecast["source"])
+if ctx.scenario == "simulated":
+    k4.metric("Hazard source", "Simulated", help="Heatwave rehearsal set in the sidebar")
+else:
+    k4.metric("Forecast source", "Live" if ctx.forecast["live"] else "Offline", help=ctx.forecast["source"])
 
 from heatguard.hazard import in_heat_season
-if not in_heat_season(ctx.now):
+if not in_heat_season(ctx.now) and ctx.scenario != "simulated":
     st.caption("Outside the Karnataka heat season (1 March – 30 June). As in the State Heat Action Plan, only the "
                "Heat Index can raise an alert now; temperature-anomaly and warm-night checks resume in March. "
                "Use **Simulated heatwave** in the sidebar to rehearse a hot day.")

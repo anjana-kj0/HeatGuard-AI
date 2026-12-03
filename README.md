@@ -1,4 +1,4 @@
-# 🔥 HeatGuard AI — Urban Heatwave Early-Warning & Response System
+# HeatGuard AI — Urban Heatwave Early-Warning & Response System
 
 > Ward-level heat-risk decision support for Bengaluru: **forecast heat hazard × ward vulnerability → who needs help first, and what to do.**
 
@@ -6,20 +6,20 @@
 [![Open-Meteo](https://img.shields.io/badge/Weather-Open--Meteo%20API-orange)](https://open-meteo.com/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**[🚀 Live Demo →](https://heatguard-bengaluru.streamlit.app/)**
+**[Live demo → heatguard-bengaluru.streamlit.app](https://heatguard-bengaluru.streamlit.app/)**
 
-![HeatGuard AI](screenshot/home.png)
+![HeatGuard AI — City Overview during a simulated heatwave](screenshot/home.png)
 
 ---
 
-## 📌 Problem statement
+## Problem statement
 
 Rising temperatures and frequent heatwaves pose risks to human health and the environment. Existing
 monitoring systems may not provide detailed **ward-level** heat-risk assessments. HeatGuard AI analyses
 weather and environmental data, identifies vulnerable areas, and provides heat-risk information through
 interactive dashboards for better awareness and decision-making.
 
-## 🧠 Core idea
+## Core idea
 
 ```
 Heat risk  =  Hazard (how hot will it be?)  ×  Vulnerability (who gets hurt most?)
@@ -33,30 +33,30 @@ Heat risk  =  Hazard (how hot will it be?)  ×  Vulnerability (who gets hurt mos
 | **What-if** | Tree canopy → summer surface temperature | **Machine-learning model**, spatially cross-validated |
 | **Response** | Risk level + each ward's weak points | Department actions from the Karnataka Heat Action Plan |
 
-## ✨ Features
+## Features
 
 | Page | What it does |
 |---|---|
-| 🏠 **City Overview** | Operational level, wards by risk, 7-day outlook, top-10 wards, auto-generated situation summary |
-| 🚨 **Heat Forecast** | 7-day alert levels for all 198 wards, with which indicator triggered each alert |
-| 🗺️ **Risk Map** | Ward polygons coloured by risk / vulnerability / heat; **policy simulator** (tree planting via the ML model, cool roofs) |
-| 📍 **Vulnerability Ranking** | TOPSIS ranking, filters, CSV export, adjustable criteria weights |
-| 🚑 **Action Plan** | Ward-specific actions by department and time window, referenced to the Karnataka plan; CSV export |
-| 🧠 **Explain a Ward** | Risk-matrix breakdown, factor contributions, ML-backed what-if |
-| 🤖 **Heat Model (ML)** | Model comparison with spatial cross-validation, predicted vs observed, feature importance, unexplained hotspots |
-| 🎯 **Robustness Check** | Entropy weights, leave-one-indicator-out, 2,000 random weightings |
-| 📈 **Climate History** | 1991–2026 ERA5 trends with significance tests, alert days per year, 1901–2002 context |
-| 📘 **Method & Data** | Methodology, data sources and limitations |
+| **City Overview** | Operational level, wards by risk, 7-day outlook, top-10 wards, auto-generated situation summary |
+| **Heat Forecast** | 7-day alert levels for all 198 wards, with which indicator triggered each alert |
+| **Risk Map** | Ward polygons coloured by risk / vulnerability / heat; **policy simulator** (tree planting via the ML model, cool roofs) |
+| **Vulnerability Ranking** | TOPSIS ranking, filters, CSV export, adjustable criteria weights |
+| **Action Plan** | Ward-specific actions by department and time window, referenced to the Karnataka plan; CSV export |
+| **Explain a Ward** | Risk-matrix breakdown, factor contributions, ML-backed what-if |
+| **Heat Model (ML)** | Model comparison with spatial cross-validation, predicted vs observed, feature importance, unexplained hotspots |
+| **Robustness Check** | Entropy weights, leave-one-indicator-out, 2,000 random weightings |
+| **Climate History** | 1991–2026 ERA5 trends with significance tests, alert days per year, 1901–2002 context |
+| **Method & Data** | Methodology, data sources and limitations |
 
 A sidebar **hazard scenario** switch lets you use the live forecast (any day, or the 7-day peak) or a
 **simulated heatwave** to rehearse the response outside the heat season.
 
-## 🔬 Methodology
+## Methodology
 
 ### Hazard — Karnataka State Heat Action Plan 2026 (KSNDMC)
 The worst of three indicators sets each ward's level for each day (Plan Sec 2.4, 5.3):
 
-| Indicator | 🟡 Yellow | 🟠 Orange | 🔴 Red | Plan ref. |
+| Indicator | Yellow | Orange | Red | Plan ref. |
 |---|---|---|---|---|
 | Heat Index (NWS/IMD equation, highest hourly value) | > 35 °C | > 45 °C | > 55 °C | Sec 2.3.3 |
 | Max temperature above the 1991–2020 normal for the date | +1.5 °C | +3 °C | > +5 °C | Annex Table 1 |
@@ -108,7 +108,7 @@ set of wards stays in the top 20 in ≥ 90 % of runs.
 | **Yellow** | Low | Watch | Watch | High |
 | **Green** | Low | Low | Low | Low |
 
-## 🏗️ Project structure
+## Project structure
 
 ```
 heatguardai.py              ← entry point: navigation + shared sidebar
@@ -131,7 +131,7 @@ powerbi/README.md           ← how to refresh the Power BI report
 tests/                      ← 80 tests incl. a real captured API response
 ```
 
-## 🚀 Run locally
+## Run locally
 
 ```bash
 pip install -r requirements.txt
@@ -156,7 +156,7 @@ python scripts/zonal_stats_from_rasters.py
 python scripts/build_ward_data.py
 ```
 
-## 📦 Data
+## Data
 
 All indicators are **measured public data**; provenance and licences are in [`data/raw/SOURCES.md`](data/raw/SOURCES.md).
 
@@ -172,7 +172,7 @@ All indicators are **measured public data**; provenance and licences are in [`da
 | Live forecast | Open-Meteo | CC BY 4.0 |
 | Alert rules and actions | Karnataka State Heat Action Plan 2026 (KSNDMC) | — |
 
-## ⚠️ Limitations
+## Limitations
 
 * Census data is from 2011 (the 2021 census has not been published).
 * Surface temperature is not air temperature; Landsat passes over at ~10:40 AM, not the afternoon peak.
@@ -182,7 +182,7 @@ All indicators are **measured public data**; provenance and licences are in [`da
 * The ML model explains ~40 % of ward differences and shows association, not proven cause.
 * Decision support only: official alerts come from IMD / KSNDMC.
 
-## 🔮 Roadmap
+## Roadmap
 
 - [x] Ward-level forecast with Karnataka Heat Action Plan alert rules
 - [x] Measured indicators for all 198 BBMP wards (Census 2011, Landsat, MODIS, canopy)
@@ -194,12 +194,12 @@ All indicators are **measured public data**; provenance and licences are in [`da
 - [ ] SMS / WhatsApp alerts (Twilio)
 - [ ] Kannada and Hindi interface
 
-## 🎓 Academic context
+## Academic context
 
 Developed as a final-year Data Science project at **Ramaiah University of Applied Sciences**, Bengaluru.
 Originally aligned with **Microsoft Imagine Cup 2026** (Social Impact track).
 
-## 📄 License
+## License
 
 MIT — see [LICENSE](LICENSE). Weather data © [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 
