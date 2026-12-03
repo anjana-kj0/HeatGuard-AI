@@ -1,0 +1,95 @@
+"""Heat Forecast — 7-day ward-level Heat Index with IMD colour codes."""
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+from heatguard import config, ui
+
+ctx = ui.get_context()
+city = ctx.city_daily
+daily = ctx.forecast["daily"]
+
+ui.page_header("🚨 Heat Forecast — next 7 days", ctx,
+               "Peak hourly Heat Index (feels-like temperature) for every ward")
+
+if ctx.forecast["live"]:
+    st.success(f"✅ {ctx.forecast['source']}")
+else:
+    st.warning(
+        "⚠️ Live forecast unavailable — showing the **ERA5 1991–2026 average** for these "
+        "dates (same value for every ward). Not a forecast."
+    )
+    with st.expander("Technical detail"):
+        st.code(ctx.forecast.get("error", "unknown error"))
+
+# ── Day cards ────────────────────────────────────────────────────────
+cols = st.columns(len(city))
+for col, (_, d) in zip(cols, city.iterrows()):
+    col.markdown(
+        f"<div style='text-align:center'><b>{d['Label']}</b><br>"
+        f"{ui.badge(d['Hazard'])}<br><span style='font-size:1.4rem'>{d['HI_max']:.0f}°</span><br>"
+        f"<small>air {d['T_max']:.0f}° / {d['T_min']:.0f}°</small></div>",
+        unsafe_allow_html=True,
+    )
+
+# ── City chart ───────────────────────────────────────────────────────
+st.markdown("### 📈 City Heat Index trend")
+fig = go.Figure()
+for lvl, lo, hi in [("GREEN", 0, 35), ("YELLOW", 35, 45), ("ORANGE", 45, 55), ("RED", 55, 70)]:
+    fig.add_hrect(y0=lo, y1=hi, fillcolor=config.LEVEL_COLORS[lvl], opacity=0.10, line_width=0,
+                  annotation_text=lvl, annotation_position="top left", annotation_font_size=10)
+fig.add_trace(go.Scatter(x=city["Label"], y=city["HI_max"], name="Peak HI (hottest ward)",
+                         mode="lines+markers", line=dict(color="#d63031", width=3),
+                         marker=dict(size=11, color=[config.LEVEL_COLORS[h] for h in city["Hazard"]],
+                                     line=dict(width=2, color="white"))))
+fig.add_trace(go.Scatter(x=city["Label"], y=city["HI_median"], name="Peak HI (median ward)",
+                         mode="lines", line=dict(color="#e67e22", dash="dash")))
+fig.add_trace(go.Scatter(x=city["Label"], y=city["T_max"], name="Max air temperature",
+                         mode="lines", line=dict(color="#777", dash="dot")))
+if "Normal_Tmax" in city and city["Normal_Tmax"].notna().all():
+    fig.add_trace(go.Scatter(x=city["Label"], y=city["Normal_Tmax"], name="Normal max (1991–2020)",
+                             mode="lines", line=dict(color="#2980b9", dash="dash")))
+fig.update_layout(height=380, yaxis=dict(title="°C", range=[15, max(45, city["HI_max"].max() + 5)]),
+                  plot_bgcolor="rgba(0,0,0,0)", legend=dict(orientation="h", y=-0.2))
+st.plotly_chart(fig, use_container_width=True)
+
+# ── Ward × day heatmap ───────────────────────────────────────────────
+st.markdown("### 🗓️ Ward-by-day peak Heat Index")
+order = ctx.wards.sort_values("VULN_RANK")["Ward"].tolist()
+grid = daily.pivot(index="Ward", columns="Date", values="HI_max").reindex(order)
+grid.columns = [c.strftime("%a %d %b") for c in grid.columns]
+fig = px.imshow(grid, aspect="auto", color_continuous_scale="YlOrRd", text_auto=".0f",
+                labels=dict(color="HI °C"))
+fig.update_layout(height=max(500, 18 * len(grid)), margin=dict(t=10, l=10))
+st.plotly_chart(fig, use_container_width=True)
+st.caption("Wards ordered from most to least vulnerable. Open-Meteo grid cells are a few km wide, "
+           "so neighbouring wards can share the same values.")
+
+# ── Table ────────────────────────────────────────────────────────────
+st.markdown("### 🌡️ City forecast table")
+cols = ["Label", "T_max", "Normal_Tmax", "Tmax_Anom", "T_min", "RH_mean", "HI_max", "Hazard", "Driver",
+        "Precip_mm", "Wind_max"]
+table = city[[c for c in cols if c in city]].rename(columns={
+    "Label": "Date", "T_max": "Max °C", "Normal_Tmax": "Normal max °C", "Tmax_Anom": "Above normal °C",
+    "T_min": "Min °C", "RH_mean": "Humidity %", "HI_max": "Peak HI °C", "Hazard": "Alert level",
+    "Driver": "Triggered by", "Precip_mm": "Rain mm (avg)", "Wind_max": "Wind km/h"})
+st.dataframe(table, hide_index=True, use_container_width=True)
+
+with st.expander("ℹ️ How alert levels are decided (Karnataka Heat Action Plan 2026)", expanded=True):
+    st.markdown(
+        """
+Each ward and day is rated on three indicators from the **Karnataka State Heat Action Plan 2026** (KSNDMC);
+the **worst one sets the level** (Sec 2.4, 5.3):
+
+| Indicator | 🟡 Yellow | 🟠 Orange | 🔴 Red | Plan reference |
+|---|---|---|---|---|
+| **Heat Index** (feels-like, NWS/IMD equation, hourly) | > 35 °C | > 45 °C | > 55 °C | Sec 2.3.3 |
+| **Max temperature above normal** (1991–2020 ERA5 normal for the date) | +1.5 °C | +3 °C | > +5 °C | Annexure Table 1 |
+| **Warm night** (min temperature vs 1991–2020 percentiles for the date) | > 90th | > 95th | > 98th | Sec 2.3.5 |
+
+**Persistence (Sec 4.6):** Orange needs High conditions on two consecutive days; one Extreme day is enough for Red.
+Official alerts are declared by IMD / KSNDMC; HeatGuard shows where they would bite hardest.
+"""
+    )
+
+ui.footer()

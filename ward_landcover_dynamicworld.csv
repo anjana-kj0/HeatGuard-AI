@@ -1,0 +1,199 @@
+ward_no,Zone,BuiltUp_Pct,Green_Pct
+1,Yelahanka,36.0,30.0
+2,Yelahanka,37.0,36.0
+3,Yelahanka,50.0,22.0
+4,Yelahanka,56.0,31.0
+5,Yelahanka,40.0,22.0
+6,Yelahanka,69.0,11.0
+7,Yelahanka,60.0,25.0
+8,Yelahanka,67.0,19.0
+9,Yelahanka,52.0,42.0
+10,Yelahanka,50.0,38.0
+11,Yelahanka,37.0,50.0
+12,Dasarahalli ,52.0,28.0
+13,Dasarahalli ,78.0,9.0
+14,Dasarahalli ,78.0,13.0
+15,Dasarahalli ,94.0,1.0
+16,Rajarajeshwari Nagar,36.0,54.0
+17,Rajarajeshwari Nagar,74.0,19.0
+18,East,80.0,17.0
+19,East,84.0,11.0
+20,East,55.0,42.0
+21,East,84.0,11.0
+22,East,97.0,2.0
+23,East,84.0,6.0
+24,East,76.0,11.0
+25,Mahadevapura,60.0,18.0
+26,Mahadevapura,66.0,11.0
+27,East,88.0,10.0
+28,East,98.0,1.0
+29,East,92.0,6.0
+30,East,93.0,5.0
+31,East,97.0,1.0
+32,East,86.0,11.0
+33,East,96.0,2.0
+34,East,55.0,42.0
+35,West,37.0,54.0
+36,West,90.0,5.0
+37,Rajarajeswari Nagar,84.0,7.0
+38,Rajarajeswari Nagar,71.0,22.0
+39,Dasarahalli ,71.0,14.0
+40,Rajarajeswari Nagar,57.0,13.0
+41,Dasarahalli ,77.0,13.0
+42,Rajarajeswari Nagar,81.0,14.0
+43,West,79.0,15.0
+44,West,86.0,9.0
+45,West,67.0,31.0
+46,East,84.0,12.0
+47,East,49.0,43.0
+48,East,96.0,1.0
+49,East,92.0,7.0
+50,East,53.0,39.0
+51,Mahadevapura,81.0,15.0
+52,Mahadevapura,56.0,29.0
+53,Mahadevapura,65.0,10.0
+54,Mahadevapura,48.0,22.0
+55,Mahadevapura,57.0,35.0
+56,Mahadevapura,83.0,9.0
+57,East,61.0,34.0
+58,East,64.0,31.0
+59,East,68.0,25.0
+60,East,79.0,18.0
+61,East,43.0,43.0
+62,East,76.0,22.0
+63,East,66.0,31.0
+64,West,80.0,17.0
+65,West,82.0,16.0
+66,West,90.0,6.0
+67,West,89.0,9.0
+68,West,93.0,4.0
+69,Rajarajeswari Nagar,96.0,1.0
+70,Dasarahalli ,86.0,6.0
+71,Dasarahalli ,96.0,1.0
+72,Rajarajeswari Nagar,66.0,17.0
+73,Rajarajeswari Nagar,74.0,17.0
+74,West,93.0,2.0
+75,West,94.0,3.0
+76,West,95.0,4.0
+77,West,89.0,9.0
+78,East,73.0,24.0
+79,East,36.0,53.0
+80,East,70.0,28.0
+81,Mahadevapura,66.0,23.0
+82,Mahadevapura,68.0,17.0
+83,Mahadevapura,42.0,32.0
+84,Mahadevapura,45.0,24.0
+85,Mahadevapura,66.0,19.0
+86,Mahadevapura,67.0,18.0
+87,Mahadevapura,49.0,47.0
+88,East,70.0,28.0
+89,East,90.0,7.0
+90,East,57.0,19.0
+91,East,81.0,18.0
+92,East,98.0,1.0
+93,East,61.0,36.0
+94,West,80.0,15.0
+95,West,79.0,15.0
+96,West,78.0,16.0
+97,West,91.0,4.0
+98,West,84.0,14.0
+99,West,84.0,12.0
+100,West,90.0,5.0
+101,West,89.0,8.0
+102,West,93.0,1.0
+103,West,81.0,4.0
+104,West,89.0,7.0
+105,West,90.0,6.0
+106,West,89.0,8.0
+107,West,91.0,6.0
+108,West,89.0,9.0
+109,West,98.0,1.0
+110,East,53.0,43.0
+111,East,71.0,25.0
+112,East,79.0,18.0
+113,East,65.0,31.0
+114,East,24.0,64.0
+115,East,85.0,11.0
+116,East,94.0,1.0
+117,East,58.0,36.0
+118,South,91.0,6.0
+119,South,93.0,5.0
+120,West,78.0,13.0
+121,West,95.0,2.0
+122,South,96.0,1.0
+123,South,93.0,4.0
+124,South,93.0,4.0
+125,West,96.0,2.0
+126,West,95.0,3.0
+127,West,95.0,1.0
+128,West,78.0,18.0
+129,Rajarajeswari Nagar,57.0,36.0
+130,Rajarajeswari Nagar,63.0,16.0
+131,West,72.0,21.0
+132,South,90.0,8.0
+133,South,86.0,11.0
+134,South,96.0,1.0
+135,West,99.0,0.0
+136,West,82.0,16.0
+137,West,88.0,8.0
+138,West,74.0,20.0
+139,West,89.0,7.0
+140,West,85.0,11.0
+141,West,86.0,12.0
+142,South,84.0,11.0
+143,South,57.0,33.0
+144,South,82.0,16.0
+145,South,85.0,12.0
+146,South,83.0,15.0
+147,South,50.0,49.0
+148,South,91.0,6.0
+149,Mahadevapura,28.0,37.0
+150,Mahadevapura,51.0,30.0
+151,South,68.0,29.0
+152,South,78.0,20.0
+153,South,63.0,34.0
+154,South,86.0,11.0
+155,South,68.0,23.0
+156,South,94.0,3.0
+157,South,91.0,5.0
+158,South,77.0,11.0
+159,Rajarajeswari Nagar,58.0,21.0
+160,Rajarajeswari Nagar,64.0,19.0
+161,South,93.0,4.0
+162,South,90.0,8.0
+163,South,95.0,4.0
+164,South,89.0,8.0
+165,South,88.0,9.0
+166,South,87.0,9.0
+167,South,82.0,12.0
+168,South,75.0,24.0
+169,South,89.0,9.0
+170,South,86.0,11.0
+171,South,98.0,1.0
+172,South,93.0,5.0
+173,South,65.0,27.0
+174,Bommanahalli ,69.0,25.0
+175,Bommanahalli ,89.0,6.0
+176,South,87.0,12.0
+177,South,89.0,10.0
+178,South,91.0,8.0
+179,South,76.0,22.0
+180,South,84.0,8.0
+181,South,83.0,14.0
+182,South,89.0,7.0
+183,South,94.0,4.0
+184,Bommanahalli ,54.0,29.0
+185,Bommanahalli ,90.0,5.0
+186,Bommanahalli ,76.0,4.0
+187,Bommanahalli ,76.0,20.0
+188,Bommanahalli ,59.0,28.0
+189,Bommanahalli ,96.0,1.0
+190,Bommanahalli ,82.0,7.0
+191,Bommanahalli ,65.0,15.0
+192,Bommanahalli ,47.0,24.0
+193,Bommanahalli ,67.0,17.0
+194,Bommanahalli ,61.0,20.0
+195,Bommanahalli ,87.0,7.0
+196,Bommanahalli ,34.0,42.0
+197,Bommanahalli ,75.0,14.0
+198,Rajarajeswari Nagar,32.0,46.0

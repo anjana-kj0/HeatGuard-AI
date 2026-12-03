@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+shapely>=2.0      # only needed to rebuild data with scripts/build_ward_data.py
+rasterio>=1.3     # only for scripts/zonal_stats_from_rasters.py
+pyarrow>=15       # only for scripts/zonal_stats_from_rasters.py

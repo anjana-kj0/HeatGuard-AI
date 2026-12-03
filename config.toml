@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#e94560"
+base = "light"
+
+[server]
+runOnSave = true
