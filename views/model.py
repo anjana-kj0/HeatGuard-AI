@@ -9,7 +9,7 @@ ctx = ui.get_context()
 rep = ctx.model
 pred = rep.predictions
 
-ui.page_header("🤖 Heat Model — machine learning", ctx,
+ui.page_header("Heat Model — machine learning", ctx,
                "Predicting each ward's summer surface temperature from tree canopy, land cover and density")
 
 st.markdown(
@@ -29,7 +29,7 @@ k3.metric("Variance explained (R²)", f"{sim['R²']:.2f}")
 k4.metric("+10 pp tree canopy", f"{rep.green_effect_per_10pp:+.2f} °C", "median ward", delta_color="off")
 
 # ── Model comparison ─────────────────────────────────────────────────
-st.markdown("### 1️⃣ Model comparison — spatial cross-validation")
+st.markdown("### Model comparison — spatial cross-validation")
 st.caption("Wards are split into 8 geographic clusters; each cluster is predicted by a model trained on the other "
            "seven. This tests the model on parts of the city it has never seen.")
 st.dataframe(rep.scores.assign(**{"Used for simulations": rep.scores["Model"] == rep.sim_name}).round(3),
@@ -45,7 +45,7 @@ else:
 # ── Predicted vs observed ────────────────────────────────────────────
 left, right = st.columns(2)
 with left:
-    st.markdown("### 2️⃣ Predicted vs observed")
+    st.markdown("### Predicted vs observed")
     fig = px.scatter(pred, x="Observed", y="Predicted", color="Zone", hover_name="Ward",
                      labels={"Observed": "Observed surface temp (°C)", "Predicted": "Predicted, out-of-fold (°C)"})
     lo, hi = pred[["Observed", "Predicted"]].min().min() - 0.2, pred[["Observed", "Predicted"]].max().max() + 0.2
@@ -55,7 +55,7 @@ with left:
     st.plotly_chart(fig, use_container_width=True)
 
 with right:
-    st.markdown("### 3️⃣ What the model relies on")
+    st.markdown("### What the model relies on")
     fig = go.Figure(go.Bar(x=rep.importance["Importance"], y=rep.importance["Feature"], orientation="h",
                            error_x=dict(array=rep.importance["Std"]), marker_color="#e67e22"))
     fig.update_layout(height=420, yaxis=dict(autorange="reversed"), plot_bgcolor="rgba(0,0,0,0)",
@@ -64,7 +64,7 @@ with right:
     st.caption(f"**{rep.importance.iloc[0]['Feature']}** matters most for summer surface temperature.")
 
 # ── Residuals: unexplained hotspots ─────────────────────────────────
-st.markdown("### 4️⃣ Unexplained hotspots — hotter than their land cover predicts")
+st.markdown("### Unexplained hotspots — hotter than their land cover predicts")
 st.caption("Large positive residuals point to heat sources the features don't capture — industry, large paved areas, "
            "roofing material — and are good candidates for field inspection.")
 hot = pred.sort_values("Residual", ascending=False).head(10)
@@ -72,7 +72,7 @@ st.dataframe(hot.rename(columns={"Observed": "Observed °C", "Predicted": "Predi
                                  "Residual": "Hotter than expected by °C"}).round(2),
              hide_index=True, use_container_width=True)
 
-with st.expander("ℹ️ Data, method and limits"):
+with st.expander(icon=":material/info:", label="Data, method and limits"):
     st.markdown(
         """
 - **Target:** Landsat 8/9 daytime land surface temperature, March–May median 2022–26 (30 m pixels, ~10:40 IST), ward mean.

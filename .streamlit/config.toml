@@ -1,6 +1,17 @@
 [theme]
-primaryColor = "#e94560"
 base = "light"
+primaryColor = "#c2410c"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6f8"
+textColor = "#1f2937"
+linkColor = "#c2410c"
+borderColor = "#e5e7eb"
+baseRadius = "medium"
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#f8f9fb"
+secondaryBackgroundColor = "#eef0f3"
 
 [server]
 runOnSave = true

@@ -10,7 +10,7 @@ ctx = ui.get_context()
 w = ctx.wards
 labels = {c.column: c.label for c in config.CRITERIA}
 
-ui.page_header("🔥 City Command Center", ctx,
+ui.page_header("City Command Center", ctx,
                "Ward-level heat risk for Bengaluru = forecast heat hazard × ward vulnerability")
 
 # ── Status banner ────────────────────────────────────────────────────
@@ -37,7 +37,7 @@ k4.metric("Forecast source", "Live" if ctx.forecast["live"] else "Offline",
 
 from heatguard.hazard import in_heat_season
 if not in_heat_season(ctx.now):
-    st.caption("ℹ️ Outside the Karnataka heat season (1 March – 30 June). As in the State Heat Action Plan, only the "
+    st.caption("Outside the Karnataka heat season (1 March – 30 June). As in the State Heat Action Plan, only the "
                "Heat Index can raise an alert now; temperature-anomaly and warm-night checks resume in March. "
                "Use **Simulated heatwave** in the sidebar to rehearse a hot day.")
 if ctx.scenario == "live" and not ctx.forecast["live"]:
@@ -79,7 +79,7 @@ with right:
     st.plotly_chart(fig, use_container_width=True)
 
 # ── Priority wards ───────────────────────────────────────────────────
-st.markdown("#### 🎯 Top 10 wards to act on")
+st.markdown("#### Top 10 wards to act on")
 top = w.head(10)
 rows = []
 for _, r in top.iterrows():
@@ -90,13 +90,13 @@ for _, r in top.iterrows():
         f"<td>{ui.badge(r['VULN_CLASS'])} #{r['VULN_RANK']}</td></tr>"
     )
 st.markdown(
-    "<table style='width:100%'><tr><th>Ward</th><th>Zone</th><th>Today's risk</th>"
+    "<table class='hg-table'><tr><th>Ward</th><th>Zone</th><th>Today's risk</th>"
     "<th>Peak HI</th><th>Vulnerability (rank)</th></tr>" + "".join(rows) + "</table>",
     unsafe_allow_html=True,
 )
 
 # ── Situation summary (generated from the data, not hard-coded) ──────
-st.markdown("#### 📝 Situation summary")
+st.markdown("#### Situation summary")
 hot_days = ctx.city_daily[ctx.city_daily["Hazard"] != "GREEN"]
 drivers = w.head(5)
 lines = [

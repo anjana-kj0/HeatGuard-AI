@@ -14,7 +14,7 @@ from heatguard.risk import combined_risk, rescore, vulnerability_class
 ctx = ui.get_context()
 w = ctx.wards.copy()
 
-ui.page_header("🗺️ City Heat-Risk Map", ctx, "198 BBMP wards coloured by risk · simulate tree-planting and cool-roof programmes")
+ui.page_header("City Heat-Risk Map", ctx, "198 BBMP wards coloured by risk · simulate tree-planting and cool-roof programmes")
 
 
 def hex_to_rgb(h: str, alpha: int = 190) -> list[int]:
@@ -41,11 +41,11 @@ color_by = c1.radio("Colour wards by", ["Today's heat risk", "Vulnerability scor
                     horizontal=True)
 basemap = c2.radio("Basemap", ["Light", "Dark", "Streets"], horizontal=True)
 
-with st.expander("🧪 Policy simulation — what if we invest in these wards?", expanded=True):
+with st.expander(icon=":material/science:", label="Policy simulation — what if we invest in these wards?", expanded=True):
     s1, s2, s3 = st.columns(3)
-    green_pts = s1.slider("🌳 Plant trees: add tree canopy (percentage points of ward area)", 0, 30, 0,
+    green_pts = s1.slider("Plant trees: add tree canopy (percentage points of ward area)", 0, 30, 0,
                           help="Summer surface-temperature change is predicted by the ML model (see Heat Model page).")
-    roof_pts = s2.slider("🏠 Replace heat-trapping roofs with cool roofs (percentage points of households)", 0, 30, 0)
+    roof_pts = s2.slider("Replace heat-trapping roofs with cool roofs (percentage points of households)", 0, 30, 0)
     scope = s3.selectbox("Apply to", ["Very High + High vulnerability wards", "All wards", "Top 20 wards only"])
 
 simulating = green_pts > 0 or roof_pts > 0

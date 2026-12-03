@@ -36,30 +36,71 @@ class Context:
 
 
 # ── Styling ──────────────────────────────────────────────────────────
+# Badge text colours: a darker shade of each level colour, readable on a light tint.
+_INK = {
+    "GREEN": "#1d6b3e", "YELLOW": "#7a5d00", "ORANGE": "#9a4a0b", "RED": "#a61b1b",
+    "Low": "#2f6655", "Moderate": "#7a5d00", "High": "#9a4a0b", "Very High": "#8f1d18",
+}
+
+
+def _register_plotly_template():
+    import plotly.graph_objects as go
+    import plotly.io as pio
+    pio.templates["heatguard"] = go.layout.Template(layout=dict(
+        font=dict(family="Source Sans Pro, Segoe UI, sans-serif", size=13, color="#374151"),
+        title=dict(font=dict(size=15, color="#111827")),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(gridcolor="#eef0f3", linecolor="#d1d5db", zeroline=False),
+        yaxis=dict(gridcolor="#eef0f3", linecolor="#d1d5db", zeroline=False),
+        legend=dict(bgcolor="rgba(0,0,0,0)"),
+        hoverlabel=dict(bgcolor="white", font_size=12),
+        colorway=["#c2410c", "#2563eb", "#0f766e", "#7c3aed", "#b45309", "#64748b"],
+    ))
+    pio.templates.default = "plotly_white+heatguard"
+
+
 def apply_style():
+    _register_plotly_template()
     st.markdown(
         """
         <style>
-        [data-testid="stSidebar"] {background-color: #1a1a2e;}
-        [data-testid="stSidebar"] * {color: #eeeeee;}
-        [data-testid="stSidebar"] [data-baseweb="select"] * {color: #1a1a2e;}
-        .hg-badge {display:inline-block; padding:2px 10px; border-radius:12px;
-                   color:#fff; font-weight:600; font-size:0.85rem;}
-        .hg-banner {padding:0.9rem 1.1rem; border-radius:10px; color:#fff;
-                    margin-bottom:0.8rem; font-size:1.02rem;}
-        div[data-testid="stMetric"] {background: rgba(127,127,127,0.07);
-                    border-radius:10px; padding:0.6rem 0.8rem;}
+        .block-container {padding-top: 2.2rem; max-width: 1280px;}
+        h1 {font-weight: 700; letter-spacing: -0.01em;}
+        h2, h3, h4 {font-weight: 650; letter-spacing: -0.005em;}
+        [data-testid="stSidebarHeader"] img {height: 2.1rem !important;}
+        .hg-badge {display:inline-block; padding:1px 9px; border-radius:999px;
+                   font-weight:600; font-size:.78rem; letter-spacing:.01em; white-space:nowrap;}
+        .hg-banner {padding:.85rem 1.1rem; border-radius:10px; margin:.2rem 0 1rem 0;
+                    font-size:1rem; color:#1f2937; border-left:5px solid;}
+        table.hg-table {width:100%; border-collapse:collapse; font-size:.92rem;}
+        table.hg-table th {text-align:left; font-weight:600; color:#6b7280; font-size:.8rem;
+                           text-transform:uppercase; letter-spacing:.03em; padding:.45rem .5rem;
+                           border-bottom:1px solid #e5e7eb;}
+        table.hg-table td {padding:.5rem .5rem; border-bottom:1px solid #f1f2f4;}
+        div[data-testid="stMetric"] {border:1px solid #e5e7eb; border-radius:10px; padding:.65rem .85rem;
+                                     background:#ffffff;}
+        div[data-testid="stMetricLabel"] p {color:#6b7280; font-size:.82rem;}
+        .hg-day {text-align:center; border:1px solid #e5e7eb; border-radius:10px; padding:.6rem .2rem;}
+        .hg-day b {font-size:.85rem; color:#374151;}
+        .hg-day .big {font-size:1.45rem; font-weight:700; color:#111827; line-height:1.6;}
+        .hg-day small {color:#6b7280;}
         </style>
         """,
         unsafe_allow_html=True,
     )
 
 
+def sidebar_brand():
+    """Logo at the very top of the sidebar (above the page menu)."""
+    root = config.ROOT / "assets"
+    st.logo(str(root / "logo.svg"), size="large", icon_image=str(root / "icon.svg"))
+
+
 def badge(level: str, text: str | None = None) -> str:
-    color = config.LEVEL_COLORS.get(level) or config.VULN_COLORS.get(level, "#888")
-    text_color = "#222" if level in ("YELLOW", "Moderate") else "#fff"
-    return (f'<span class="hg-badge" style="background:{color};color:{text_color}">'
-            f'{text or level}</span>')
+    color = config.LEVEL_COLORS.get(level) or config.VULN_COLORS.get(level, "#888888")
+    ink = _INK.get(level, "#374151")
+    return (f'<span class="hg-badge" style="background:{color}26;color:{ink};'
+            f'box-shadow:inset 0 0 0 1px {color}55">{text or level}</span>')
 
 
 def risk_text(level: str) -> str:
@@ -68,8 +109,7 @@ def risk_text(level: str) -> str:
 
 def banner(level: str, html: str):
     color = config.LEVEL_COLORS[level]
-    text_color = "#222" if level == "YELLOW" else "#fff"
-    st.markdown(f'<div class="hg-banner" style="background:{color};color:{text_color}">{html}</div>',
+    st.markdown(f'<div class="hg-banner" style="background:{color}14;border-left-color:{color}">{html}</div>',
                 unsafe_allow_html=True)
 
 
@@ -121,7 +161,7 @@ def build_context() -> Context:
         wards = load_wards()
         history = load_history()
     except DataError as e:
-        st.error(f"❌ {e}")
+        st.error(str(e), icon=":material/error:")
         st.stop()
 
     weights = st.session_state.setdefault("weights", dict(config.DEFAULT_WEIGHTS))
@@ -132,7 +172,7 @@ def build_context() -> Context:
     city = _city_daily(daily)
 
     # ── Sidebar: hazard scenario ──
-    st.sidebar.markdown("### 🌡️ Hazard scenario")
+    st.sidebar.markdown("#### :material/tune: Hazard scenario")
     scenario = st.sidebar.radio(
         "Heat hazard source", ["Live forecast", "Simulated heatwave"], key="scenario",
         help="Use the real forecast, or simulate a heatwave to rehearse the response.",
@@ -165,7 +205,7 @@ def build_context() -> Context:
     order = {l: i for i, l in enumerate(config.HAZARD_LEVELS)}
     city_hazard = max(day_hazard["Hazard"], key=order.get) if mode == "live" else hazard_level(city_hi)
     st.sidebar.markdown(
-        f"City hazard: {badge(city_hazard)} &nbsp; peak HI **{city_hi:.1f} °C**",
+        f"City hazard {badge(city_hazard)} &nbsp; peak Heat Index **{city_hi:.1f} °C**",
         unsafe_allow_html=True,
     )
 

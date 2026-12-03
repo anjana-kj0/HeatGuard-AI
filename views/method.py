@@ -5,7 +5,7 @@ import streamlit as st
 from heatguard import config, ui
 
 ctx = ui.get_context()
-ui.page_header("📘 Method & Data", ctx)
+ui.page_header("Method & Data", ctx)
 
 st.markdown(
     """

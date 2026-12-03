@@ -7,7 +7,7 @@ from heatguard import config, ui
 ctx = ui.get_context()
 w = ctx.wards.sort_values("VULN_RANK")
 
-ui.page_header("📍 Ward Vulnerability Ranking", ctx,
+ui.page_header("Ward Vulnerability Ranking", ctx,
                "Which wards suffer most when heat arrives? TOPSIS multi-criteria ranking")
 
 
@@ -24,7 +24,7 @@ def _reset_weights():
         st.session_state[f"w_{c.column}"] = int(round(c.weight * 100))
 
 
-with st.expander("⚖️ Criteria weights (affects every page)", expanded=False):
+with st.expander(icon=":material/tune:", label="Criteria weights (affects every page)", expanded=False):
     st.caption("Weights are rescaled to sum to 100 %. Change them to test how robust the ranking is — "
                "or see **Robustness Check** for entropy weights and 2,000 random weightings.")
     cols = st.columns(len(config.CRITERIA))
@@ -60,7 +60,7 @@ if view.empty:
     st.stop()
 
 # ── Chart ────────────────────────────────────────────────────────────
-st.markdown("### 📊 Vulnerability score (0 = safest profile, 1 = most vulnerable profile)")
+st.markdown("### Vulnerability score (0 = safest profile, 1 = most vulnerable profile)")
 top_n = st.slider("Show top N wards", 10, len(view), min(30, len(view)), step=5) if len(view) > 10 else len(view)
 chart = view.nsmallest(top_n, "VULN_RANK").sort_values("VULN_SCORE")  # ascending → highest drawn at the top
 fig = go.Figure(go.Bar(
@@ -76,7 +76,7 @@ st.markdown(" ".join(ui.badge(c) for c in config.VULN_CLASSES[::-1]), unsafe_all
 st.plotly_chart(fig, use_container_width=True)
 
 # ── Table ────────────────────────────────────────────────────────────
-st.markdown("### 📋 Ward indicators")
+st.markdown("### Ward indicators")
 cols = ["VULN_RANK", "Ward", "Zone", "VULN_SCORE", "VULN_CLASS", "RISK"] + [c.column for c in config.CRITERIA]
 table = view[cols].rename(columns={
     "VULN_RANK": "Rank", "VULN_SCORE": "Score", "VULN_CLASS": "Vulnerability", "RISK": "Today's risk",
@@ -84,8 +84,8 @@ table = view[cols].rename(columns={
 })
 st.dataframe(table, hide_index=True, use_container_width=True,
              column_config={"Score": st.column_config.ProgressColumn(min_value=0, max_value=1, format="%.3f")})
-st.download_button("⬇️ Download ranking (CSV)", table.to_csv(index=False).encode(),
-                   "heatguard_ward_ranking.csv", "text/csv")
+st.download_button("Download ranking (CSV)", table.to_csv(index=False).encode(),
+                   "heatguard_ward_ranking.csv", "text/csv", icon=":material/download:")
 
 st.caption("All indicators are measured public data (Census 2011, MODIS, Sentinel-2) — see Method & Data. "
            "Vulnerability is static; today's risk also depends on the forecast.")

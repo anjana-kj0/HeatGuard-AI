@@ -13,7 +13,7 @@ ctx = ui.get_context()
 w = ctx.wards
 base = load_wards()  # same row order as ctx.topsis
 
-ui.page_header("🧠 Explain a Ward", ctx, "Transparent breakdown of the TOPSIS score and what-if analysis")
+ui.page_header("Explain a Ward", ctx, "Transparent breakdown of the TOPSIS score and what-if analysis")
 
 ward = st.selectbox("Ward", w.sort_values("VULN_RANK")["Ward"], key="explain_ward")
 row = w[w["Ward"] == ward].iloc[0]
@@ -27,7 +27,7 @@ c3.metric("Peak Heat Index", f"{row['HI_max']:.1f} °C")
 c4.metric("Today's risk", ui.risk_text(row["RISK"]))
 
 # ── Risk matrix ──────────────────────────────────────────────────────
-st.markdown("### 1️⃣ How today's risk is decided")
+st.markdown("### How today's risk is decided")
 st.markdown(f"**Hazard** {ui.badge(row['HAZARD'])} (forecast heat) × **Vulnerability** "
             f"{ui.badge(row['VULN_CLASS'])} (who gets hurt) → **Risk** "
             f"{ui.badge(row['RISK'], ui.risk_text(row['RISK']))}", unsafe_allow_html=True)
@@ -42,11 +42,11 @@ for h_i, hz in enumerate(config.HAZARD_LEVELS[::-1]):
         tds.append(f"<td style='{style}'>{'● ' if here else ''}{config.RISK_LABELS[lvl]}</td>")
     cells.append(f"<tr><th style='text-align:right;padding-right:8px'>{hz}</th>{''.join(tds)}</tr>")
 st.markdown(
-    "<table><tr><th>Hazard ↓ / Vulnerability →</th>" + "".join(f"<th>{v}</th>" for v in config.VULN_CLASSES)
+    "<table class='hg-table'><tr><th>Hazard ↓ / Vulnerability →</th>" + "".join(f"<th>{v}</th>" for v in config.VULN_CLASSES)
     + "</tr>" + "".join(cells) + "</table>", unsafe_allow_html=True)
 
 # ── Contributions ────────────────────────────────────────────────────
-st.markdown("### 2️⃣ What drives this ward's vulnerability")
+st.markdown("### What drives this ward's vulnerability")
 st.caption("TOPSIS measures how far a ward is from the safest observed profile. The bars show how much "
            "of that distance each factor accounts for (they add to 100 %).")
 share = contributions(ctx.topsis)[i]
@@ -70,12 +70,12 @@ st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
              column_config={"Worse than % of wards": st.column_config.ProgressColumn(
                  min_value=0, max_value=100, format="%d%%")})
 # ── Counterfactual ───────────────────────────────────────────────────
-st.markdown("### 3️⃣ What if? — counterfactual simulation")
+st.markdown("### What if? — counterfactual simulation")
 st.caption("Change this ward only; all other wards stay as they are.")
 s1, s2 = st.columns(2)
-g = s1.slider("🌳 Plant trees: tree canopy (+ pts of ward area)", 0, 40, 10, key="cf_green",
+g = s1.slider("Plant trees: tree canopy (+ pts of ward area)", 0, 40, 10, key="cf_green",
               help="The ML model predicts the resulting change in summer surface temperature.")
-roof = s2.slider("🏠 Replace heat-trapping roofs with cool roofs (− pts of households)", 0, 40, 0, key="cf_roof")
+roof = s2.slider("Replace heat-trapping roofs with cool roofs (− pts of households)", 0, 40, 0, key="cf_roof")
 
 mask = (base["Ward"] == ward).values
 sim = plant_trees(ctx.model, base, mask, g) if g else base.copy()

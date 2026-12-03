@@ -48,7 +48,7 @@ tx = trend(full["YEAR"], full["T_max"], 10)
 tn = trend(full["YEAR"], full["T_min"], 10)
 ta = trend(full["YEAR"], full["Alert days"], 10)
 
-ui.page_header("📈 Climate History", ctx, f"ERA5 daily weather {h['DATE'].min():%Y}–{h['DATE'].max():%Y} "
+ui.page_header("Climate History", ctx, f"ERA5 daily weather {h['DATE'].min():%Y}–{h['DATE'].max():%Y} "
                                           f"({len(h):,} days) plus monthly temperature since 1901")
 
 k1, k2, k3, k4 = st.columns(4)
@@ -92,7 +92,7 @@ fig.update_layout(height=360, plot_bgcolor="rgba(0,0,0,0)", legend=dict(orientat
 st.plotly_chart(fig, use_container_width=True)
 
 if lt is not None:
-    with st.expander("📜 Longer view: 1901–2002 monthly mean temperature"):
+    with st.expander(icon=":material/history:", label="Longer view: 1901–2002 monthly mean temperature"):
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=lt["YEAR"], y=lt["T_MEAN"], mode="lines", name="Annual mean",
                                  line=dict(color="#e67e22")))
@@ -155,7 +155,7 @@ st.dataframe(top.rename(columns={"DATE": "Date", "T2M_MAX": "Max °C", "T2M_MIN"
 st.caption("ERA5 is a ~25 km reanalysis; it smooths extremes, so station records (e.g. HAL airport) run 1–2 °C higher.")
 
 # ── Method note + live validation ────────────────────────────────────
-with st.expander("ℹ️ How the historical Heat Index is estimated (and checked)", expanded=False):
+with st.expander(icon=":material/info:", label="How the historical Heat Index is estimated (and checked)", expanded=False):
     naive_days = (h["HEAT_INDEX_NAIVE"].apply(hazard_level) != "GREEN").groupby(h["YEAR"]).sum().mean()
     hi_days = (h["HAZARD"] != "GREEN").groupby(h["YEAR"]).sum().mean()
     st.markdown(

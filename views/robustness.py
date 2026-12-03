@@ -11,7 +11,7 @@ wards = load_wards()
 W = ctx.weights
 N = robustness.TOP_N
 
-ui.page_header("🎯 Robustness Check", ctx, "Are the priority wards a result of the data, or of the weights we chose?")
+ui.page_header("Robustness Check", ctx, "Are the priority wards a result of the data, or of the weights we chose?")
 
 st.markdown(
     f"""
@@ -34,7 +34,7 @@ ew, cmp, loo, mc_near, mc_any = run_all(wards, tuple(sorted(W.items())), 2000)
 labels = {c.column: c.label for c in config.CRITERIA}
 
 # ── 1. Entropy weights ───────────────────────────────────────────────
-st.markdown("### 1️⃣ Expert weights vs data-driven (entropy) weights")
+st.markdown("### Expert weights vs data-driven (entropy) weights")
 st.caption("The entropy method gives more weight to indicators that differ more between wards — no human judgement involved.")
 c1, c2 = st.columns([1.4, 1])
 with c1:
@@ -50,7 +50,7 @@ with c2:
     st.caption("Even with completely different weighting logic, most priority wards stay the same.")
 
 # ── 2. Leave one out ─────────────────────────────────────────────────
-st.markdown("### 2️⃣ Drop one indicator at a time")
+st.markdown("### Drop one indicator at a time")
 st.caption("If removing an indicator barely changes the ranking, results don't hinge on it.")
 st.dataframe(loo.round(3), hide_index=True, use_container_width=True,
              column_config={"Weight": st.column_config.NumberColumn(format="%.2f")})
@@ -63,7 +63,7 @@ st.info(
 )
 
 # ── 3. Monte Carlo ───────────────────────────────────────────────────
-st.markdown(f"### 3️⃣ 2,000 random weightings — who stays in the top {N}?")
+st.markdown(f"### 2,000 random weightings — who stays in the top {N}?")
 mode = st.radio("Weights drawn", ["Around the expert weights (±)", "From all possible weightings"], horizontal=True)
 mc = mc_near if mode.startswith("Around") else mc_any
 col = f"% of runs in top {N}"

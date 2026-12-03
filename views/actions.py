@@ -8,7 +8,7 @@ from heatguard.risk import TIME_ORDER, ward_actions, weak_points
 ctx = ui.get_context()
 w = ctx.wards
 
-ui.page_header("🚑 Heat Action Plan", ctx,
+ui.page_header("Heat Action Plan", ctx,
                "Who does what, and when — generated from each ward's risk level and weak points")
 
 levels = st.multiselect(
@@ -37,8 +37,8 @@ c1, c2, c3 = st.columns(3)
 c1.metric("Wards in plan", len(selected))
 c2.metric("Actions", len(plan))
 c3.metric("Departments involved", plan["Department"].nunique())
-st.download_button("⬇️ Download full action plan (CSV)", plan.to_csv(index=False).encode(),
-                   "heatguard_action_plan.csv", "text/csv")
+st.download_button("Download full action plan (CSV)", plan.to_csv(index=False).encode(),
+                   "heatguard_action_plan.csv", "text/csv", icon=":material/download:")
 
 tab_ward, tab_agency, tab_time = st.tabs(["By ward", "By department", "By time window"])
 
@@ -68,7 +68,7 @@ with tab_time:
         grp = plan[plan["When"] == when]
         if grp.empty:
             continue
-        st.markdown(f"**⏱️ {when}**")
+        st.markdown(f"**{when}**")
         summary = grp.groupby(["Department", "Action"])["Ward"].nunique().reset_index(name="Wards")
         st.dataframe(summary, hide_index=True, use_container_width=True)
 
