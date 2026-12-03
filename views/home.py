@@ -37,8 +37,9 @@ k4.metric("Forecast source", "Live" if ctx.forecast["live"] else "Offline",
 
 from heatguard.hazard import in_heat_season
 if not in_heat_season(ctx.now):
-    st.caption("ℹ️ Outside the Karnataka heat season (1 March – 30 June). Alerts now mostly reflect unusually warm "
-               "days or nights for the time of year.")
+    st.caption("ℹ️ Outside the Karnataka heat season (1 March – 30 June). As in the State Heat Action Plan, only the "
+               "Heat Index can raise an alert now; temperature-anomaly and warm-night checks resume in March. "
+               "Use **Simulated heatwave** in the sidebar to rehearse a hot day.")
 if ctx.scenario == "live" and not ctx.forecast["live"]:
     st.info("The live forecast could not be reached, so typical conditions for these dates "
             "(ERA5 1991–2026 average) are shown. Use **Simulated heatwave** in the sidebar to rehearse a heat event.")

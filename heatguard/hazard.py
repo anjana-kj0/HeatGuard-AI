@@ -12,7 +12,12 @@ Persistence (Sec 4.6): "High (persisting two consecutive days) triggers Orange. 
 day triggers Red." A single High day is therefore issued as Yellow.
 
 Normals and percentiles come from ERA5 daily data for the WMO standard period 1991–2020,
-using a ±7-day window around each calendar day.
+using a ±7-day window around each calendar day, shifted month by month so their averages match
+the IMD Bengaluru station normals (ERA5 runs ~1 °C cool; uncorrected, ordinary days look "above normal").
+
+Season (Sec 1.7, 3.5): the plan is operational 1 March – 30 June. Outside that season the
+temperature-anomaly and warm-night indicators are still computed and shown, but only the Heat
+Index can raise an alert.
 """
 import numpy as np
 import pandas as pd
@@ -28,7 +33,18 @@ ANOMALY_THRESHOLDS = {"YELLOW": 1.5, "ORANGE": 3.0, "RED": 5.0}
 INDICATOR_NAMES = {"Lvl_HI": "Heat Index", "Lvl_Anom": "Above-normal temperature", "Lvl_Night": "Warm night"}
 
 
-def compute_normals(daily: pd.DataFrame) -> pd.DataFrame:
+def _monthly_offset(d: pd.DataFrame, col: str, target: list[float]) -> np.ndarray:
+    """Daily offset (366 values) that shifts ERA5's monthly means onto the station normals,
+    linearly interpolated between mid-month points so there are no jumps at month boundaries."""
+    era5 = d.groupby(d["DATE"].dt.month)[col].mean().reindex(range(1, 13)).to_numpy()
+    delta = np.array(target) - era5
+    mid = np.array([15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349])
+    x = np.concatenate([mid - 366, mid, mid + 366])
+    y = np.concatenate([delta, delta, delta])
+    return np.interp(np.arange(1, 367), x, y)
+
+
+def compute_normals(daily: pd.DataFrame, bias_correct: bool = True) -> pd.DataFrame:
     """daily: DATE, T2M_MAX, T2M_MIN. Returns one row per day-of-year (1–366)."""
     d = daily[(daily["DATE"].dt.year >= BASE_YEARS[0]) & (daily["DATE"].dt.year <= BASE_YEARS[1])]
     doy = d["DATE"].dt.dayofyear.to_numpy()
@@ -43,7 +59,14 @@ def compute_normals(daily: pd.DataFrame) -> pd.DataFrame:
             "tmin_p95": win["T2M_MIN"].quantile(0.95),
             "tmin_p98": win["T2M_MIN"].quantile(0.98),
         })
-    return pd.DataFrame(rows).set_index("doy")
+    out = pd.DataFrame(rows).set_index("doy")
+    if bias_correct:
+        dmax = _monthly_offset(d, "T2M_MAX", config.IMD_NORMAL_TMAX)
+        dmin = _monthly_offset(d, "T2M_MIN", config.IMD_NORMAL_TMIN)
+        out["tmax_normal"] += dmax
+        for p in ("tmin_p90", "tmin_p95", "tmin_p98"):
+            out[p] += dmin
+    return out
 
 
 def level_from_anomaly(anom: float) -> str:
@@ -101,12 +124,15 @@ def classify(daily: pd.DataFrame, normals: pd.DataFrame) -> pd.DataFrame:
     d["Lvl_Night"] = [level_from_night(t, a, b, c) for t, a, b, c in
                       zip(d["T_min"], n["tmin_p90"], n["tmin_p95"], n["tmin_p98"])]
 
+    d["In_Season"] = pd.to_datetime(d["Date"]).dt.month.isin(config.HEAT_SEASON_MONTHS)
     cols = list(INDICATOR_NAMES)
-    raw = d[cols].apply(lambda r: max(r, key=RANK.get), axis=1)
+    active = d[cols].copy()
+    active.loc[~d["In_Season"], ["Lvl_Anom", "Lvl_Night"]] = "GREEN"   # plan operational Mar–Jun only
+    raw = active.apply(lambda r: max(r, key=RANK.get), axis=1)
     d["Raw_Level"] = raw
-    d["Hazard_Driver"] = d.apply(
-        lambda r: ", ".join(INDICATOR_NAMES[c] for c in cols if r[c] == r["Raw_Level"] and r[c] != "GREEN") or "—",
-        axis=1)
+    d["Hazard_Driver"] = [
+        ", ".join(INDICATOR_NAMES[c] for c in cols if a[c] == lvl and a[c] != "GREEN") or "—"
+        for (_, a), lvl in zip(active.iterrows(), raw)]
     d = d.sort_values(["Ward", "Date"])
     d["Hazard"] = d.groupby("Ward")["Raw_Level"].transform(lambda s: pd.Series(apply_persistence(list(s)), index=s.index))
     return d.reset_index(drop=True)

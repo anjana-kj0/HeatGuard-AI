@@ -84,10 +84,13 @@ the **worst one sets the level** (Sec 2.4, 5.3):
 | Indicator | 🟡 Yellow | 🟠 Orange | 🔴 Red | Plan reference |
 |---|---|---|---|---|
 | **Heat Index** (feels-like, NWS/IMD equation, hourly) | > 35 °C | > 45 °C | > 55 °C | Sec 2.3.3 |
-| **Max temperature above normal** (1991–2020 ERA5 normal for the date) | +1.5 °C | +3 °C | > +5 °C | Annexure Table 1 |
-| **Warm night** (min temperature vs 1991–2020 percentiles for the date) | > 90th | > 95th | > 98th | Sec 2.3.5 |
+| **Max temperature above normal** (Mar–Jun; 1991–2020 normal for the date) | +1.5 °C | +3 °C | > +5 °C | Annexure Table 1 |
+| **Warm night** (Mar–Jun; min temperature vs 1991–2020 percentiles) | > 90th | > 95th | > 98th | Sec 2.3.5 |
 
 **Persistence (Sec 4.6):** Orange needs High conditions on two consecutive days; one Extreme day is enough for Red.
+
+**Season (Sec 1.7, 3.5):** the plan is operational 1 March – 30 June. Outside it only the Heat Index raises alerts.
+Normals are ERA5 1991–2020, shifted to match IMD Bengaluru station normals (ERA5 runs ~1 °C cool).
 Official alerts are declared by IMD / KSNDMC; HeatGuard shows where they would bite hardest.
 """
     )

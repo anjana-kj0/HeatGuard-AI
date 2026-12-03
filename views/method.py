@@ -41,7 +41,9 @@ st.markdown(
 | Warm night: min temperature vs 1991–2020 percentiles | > P90 | > P95 | > P98 | Sec 2.3.5 |
 
 - **Persistence:** Orange needs High on two consecutive days; one Extreme day is enough for Red (Sec 4.6).
-- Normals and percentiles come from 35 years of ERA5 daily data (±7-day window around each date).
+- **Season:** the plan is operational 1 March – 30 June (Sec 1.7, 3.5); outside it only the Heat Index raises alerts.
+- Normals and percentiles come from 35 years of ERA5 daily data (±7-day window around each date), shifted month by
+  month to the IMD Bengaluru 1991–2020 station normals, because ERA5 runs about 1 °C cooler than the city.
 - If the forecast API is unreachable, the app falls back to typical conditions for those dates and says so.
 """
 )

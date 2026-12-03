@@ -21,7 +21,7 @@ lt = load_long_term()
 def classified_history(_h: pd.DataFrame, n: int) -> pd.DataFrame:
     d = pd.DataFrame({"Ward": "city", "Date": _h["DATE"].dt.date, "T_max": _h["T2M_MAX"],
                       "T_min": _h["T2M_MIN"], "HI_max": _h["HEAT_INDEX"]})
-    c = classify(d, load_normals())
+    c = classify(d, load_normals(bias_correct=False))  # ERA5 history vs ERA5's own normals
     c["YEAR"] = pd.to_datetime(c["Date"]).dt.year
     return c
 
@@ -64,8 +64,10 @@ lines = [
     f"- **{y0}–{y1} ({len(full)} years, ERA5):** daytime highs rose **{tx[0]:+.2f} °C per decade** "
     f"(95 % CI {tx[1]:+.2f} to {tx[2]:+.2f}; {p_text(tx[3])}) and night-time lows rose **{tn[0]:+.2f} °C per decade** "
     f"({p_text(tn[3])}). Warmer nights stop the body recovering from daytime heat.",
-    f"- Days that would trigger a heat alert under the Karnataka Heat Action Plan rose by about "
-    f"**{ta[0]:.0f} per decade** ({p_text(ta[3])}).",
+    f"- Days that would trigger a heat alert under the Karnataka Heat Action Plan rules (heat season, "
+    f"March–June) changed by **{ta[0]:+.0f} per decade** ({p_text(ta[3])}"
+    + ("" if ta[3] < 0.05 else " — not statistically significant: hot years like 2016 and 2024 stand out, "
+       "but alert counts swing too much year to year to show a clear trend") + ").",
 ]
 if lt is not None:
     tl = trend(lt["YEAR"], lt["T_MEAN"], 100)
@@ -102,8 +104,9 @@ if lt is not None:
 
 # ── Alert days per year ──────────────────────────────────────────────
 st.markdown("### Heat-alert days per year (Karnataka Heat Action Plan rules)")
-st.caption("Each day is rated on Heat Index, temperature above the 1991–2020 normal, and warm nights; the worst "
-           "indicator sets the level, and Orange needs two High days in a row — the same rules the live forecast uses.")
+st.caption("Each heat-season day (March–June) is rated on Heat Index, temperature above the 1991–2020 normal and "
+           "warm nights; the worst indicator sets the level, and Orange needs two High days in a row — the same rules "
+           "the live forecast uses. Outside the season only the Heat Index counts.")
 counts = c.groupby(["YEAR", "Hazard"]).size().reset_index(name="Days")
 counts = counts[counts["Hazard"] != "GREEN"]
 fig = px.bar(counts, x="YEAR", y="Days", color="Hazard", color_discrete_map=config.LEVEL_COLORS,
@@ -138,8 +141,8 @@ fig.update_layout(height=340, plot_bgcolor="rgba(0,0,0,0)", yaxis=dict(title="°
                   yaxis2=dict(title="% of days", overlaying="y", side="right", range=[0, 100], showgrid=False),
                   legend=dict(orientation="h", y=-0.2), title=dict(text=f"Last 10 years ({y1 - 9}–{y1})", font=dict(size=13)))
 st.plotly_chart(fig, use_container_width=True)
-st.caption("The Karnataka heat season runs 1 March – 30 June. Alerts outside it are mostly unusually warm nights "
-           "or days relative to that time of year.")
+st.caption("The Karnataka heat season runs 1 March – 30 June; outside it only the Heat Index can raise an alert, "
+           "and in Bengaluru it almost never does.")
 
 # ── Hottest days ─────────────────────────────────────────────────────
 st.markdown("### 10 hottest days on record (ERA5)")

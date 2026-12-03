@@ -64,6 +64,18 @@ HAZARD_MEANING = {
     "RED": "Extreme heat stress — take action",
 }
 
+# ── Official station normals used to bias-correct ERA5 ───────────────
+# India Meteorological Department, Bengaluru, 1991–2020 mean daily max / min (°C), Jan–Dec,
+# as tabulated in "Climate data for Bengaluru (1991–2020)" (Wikipedia, source: IMD).
+# ERA5 (~25 km grid) runs ~1 °C cooler than the city station, which would inflate every
+# "above normal" comparison against a forecast; we shift ERA5's normals by the monthly difference.
+IMD_NORMAL_TMAX = [28.4, 30.9, 33.4, 34.1, 33.1, 29.7, 28.3, 28.1, 28.6, 28.5, 27.4, 26.9]
+IMD_NORMAL_TMIN = [16.1, 17.6, 20.2, 22.1, 21.8, 20.6, 20.1, 20.0, 20.0, 19.8, 18.3, 16.4]
+
+# Karnataka heat season (HAP 2026 Sec 3.5); the plan is "operational during the heat season" (Sec 1.7).
+# Outside it, only the Heat Index indicator raises alerts.
+HEAT_SEASON_MONTHS = (3, 4, 5, 6)
+
 # ── Today's ward heat risk = hazard × vulnerability (risk matrix) ────
 # Rows: hazard level (GREEN..RED). Columns: vulnerability (Low..Very High).
 RISK_MATRIX = [

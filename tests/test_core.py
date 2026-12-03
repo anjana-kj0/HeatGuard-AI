@@ -319,3 +319,21 @@ def test_dewpoint_method_beats_naive_on_real_hourly_data():
         dew = heat_index_c(tmax, rh_at_tmax(tmax, tmin, rh))
         naive = heat_index_c(tmax, rh)
         assert abs(dew - true_hi) < abs(naive - true_hi)
+
+
+def test_off_season_only_heat_index_counts():
+    """December: well above normal but outside the heat season → no alert (HAP Sec 1.7, 3.5)."""
+    normals = hazard.compute_normals(read_history())
+    d = pd.DataFrame({"Ward": "A", "Date": pd.date_range("2026-12-05", periods=3).date,
+                      "T_max": [33.0] * 3, "T_min": [21.0] * 3, "HI_max": [30.0] * 3})
+    out = hazard.classify(d, normals)
+    assert (out["Lvl_Anom"] != "GREEN").all() and (out["Hazard"] == "GREEN").all()
+
+
+def test_normals_match_imd_station_after_bias_correction():
+    h = read_history()
+    corrected = hazard.compute_normals(h)
+    raw = hazard.compute_normals(h, bias_correct=False)
+    dec = corrected.loc[335:365, "tmax_normal"].mean()
+    assert dec == pytest.approx(config.IMD_NORMAL_TMAX[11], abs=0.4)
+    assert (corrected["tmax_normal"] - raw["tmax_normal"]).mean() > 0.3   # ERA5 runs cool

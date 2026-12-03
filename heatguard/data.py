@@ -77,9 +77,11 @@ def read_long_term() -> pd.DataFrame | None:
 
 
 @st.cache_data(show_spinner=False)
-def load_normals() -> pd.DataFrame:
+def load_normals(bias_correct: bool = True) -> pd.DataFrame:
+    """bias_correct=True for comparing a FORECAST with normals (station-matched);
+    False for classifying ERA5's own history against ERA5's own normals."""
     from .hazard import compute_normals
-    return compute_normals(load_history())
+    return compute_normals(load_history(), bias_correct=bias_correct)
 
 
 @st.cache_data(show_spinner=False)

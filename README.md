@@ -6,7 +6,7 @@
 [![Open-Meteo](https://img.shields.io/badge/Weather-Open--Meteo%20API-orange)](https://open-meteo.com/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**[🚀 Live Demo →](https://heatguard-ai-aywt36zd5weddxr7xkoy6b.streamlit.app/)**
+**[🚀 Live Demo →](https://heatguard-bengaluru.streamlit.app/)**
 
 ![HeatGuard AI](screenshot/home.png)
 
@@ -62,8 +62,11 @@ The worst of three indicators sets each ward's level for each day (Plan Sec 2.4,
 | Max temperature above the 1991–2020 normal for the date | +1.5 °C | +3 °C | > +5 °C | Annex Table 1 |
 | Warm night: min temperature vs 1991–2020 percentiles | > P90 | > P95 | > P98 | Sec 2.3.5 |
 
-Orange needs High on two consecutive days; one Extreme day means Red (Sec 4.6). Normals and percentiles come
-from ERA5 (±7-day window). Heat Index uses the US NWS algorithm, verified against the NWS chart in tests.
+Orange needs High on two consecutive days; one Extreme day means Red (Sec 4.6). The plan is operational in the heat
+season, 1 March – 30 June (Sec 1.7, 3.5); outside it only the Heat Index raises alerts. Normals and percentiles come
+from ERA5 (±7-day window), shifted month by month to the IMD Bengaluru 1991–2020 station normals because ERA5 runs
+~1 °C cool — uncorrected, ordinary December days showed as Orange/Red. Heat Index uses the US NWS algorithm,
+verified against the NWS chart in tests.
 
 ### Vulnerability — TOPSIS on measured data
 | Indicator | Source | Weight | Effect |
@@ -91,7 +94,8 @@ set of wards stays in the top 20 in ≥ 90 % of runs.
 
 ### Climate history (ERA5, 1991–2026)
 * Daytime highs **+0.20 °C/decade** (p = 0.003); night-time lows **+0.39 °C/decade** (p < 0.001).
-* Days meeting Karnataka-plan alert criteria rose by ~31 per decade (p < 0.001); 2024 was the worst year.
+* Heat-season days meeting the Karnataka-plan alert criteria average ~36 a year; their trend (+4 per decade) is not
+  statistically significant — year-to-year swings (2014, 2016, 2019, 2024 were bad years) dominate.
 * 1901–2002 monthly series: +0.66 °C per century. A 2013–2024 window alone shows no significant trend.
 * Historical Heat Index uses a **constant-dew-point** estimate of humidity at the hottest hour; on real hourly
   forecast data it cuts the error of the naive method by about 70 %.
@@ -124,7 +128,7 @@ scripts/                    ← rebuild data/processed from data/raw
 data/raw/                   ← original public datasets + SOURCES.md (provenance, licences)
 data/processed/             ← app-ready ward data, boundaries, ERA5 daily weather
 powerbi/README.md           ← how to refresh the Power BI report
-tests/                      ← 78 tests incl. a real captured API response
+tests/                      ← 80 tests incl. a real captured API response
 ```
 
 ## 🚀 Run locally
@@ -141,7 +145,7 @@ Open http://localhost:8501. Internet is needed for the live forecast and the map
 pip install -r requirements-dev.txt
 pytest
 ```
-78 tests: Heat Index vs the NWS chart, Karnataka-plan alert rules, dew-point correction checked on real hourly
+80 tests: Heat Index vs the NWS chart, Karnataka-plan alert rules, dew-point correction checked on real hourly
 data, TOPSIS maths, Census figures vs official values, robustness, ML sanity (trees never warm a ward, effect size
 plausible), the live-forecast path end-to-end on a real Open-Meteo response, and every page run headless.
 
